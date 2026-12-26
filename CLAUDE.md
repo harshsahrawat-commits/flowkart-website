@@ -12,7 +12,7 @@ The website of Flowkart, live at flowkart.io: one page that shows small and mids
 
 ## Commands
 
-`npm ci` to set up, `npm run dev`, `npx tsc --noEmit`, `npm run lint`, `npm run build`. There are no tests yet. The build rewrites `tsconfig.tsbuildinfo`, which is in the repository: put it back with `git checkout -- tsconfig.tsbuildinfo` instead of committing it.
+`npm ci` to set up, `npm run dev`, `npx tsc --noEmit`, `npm run lint`, `npm run build`. There are no tests yet. The build and the type check rewrite `tsconfig.tsbuildinfo`, which is in the repository: put it back with `git checkout -- tsconfig.tsbuildinfo` instead of committing it.
 
 ## Production
 
@@ -28,7 +28,7 @@ None yet.
 
 - **Who uses it:** visitors to flowkart.io, chiefly business executives who are not technical, reading on a phone or a laptop.
 - **The default branch is `master`; the required check is the Vercel deployment of the commit (status "Vercel", it must succeed). GitHub does not enforce it, the one who merges does.** There are no CI workflows yet, so the builder runs `npx tsc --noEmit`, `npm run lint` and `npm run build` and says the result in the pull request.
-- **A change is sensitive when it touches** where the buttons send people and their messages (the booking link and email address in `components/layout/` and `components/sections/`), a script or service from another company, `next.config.ts`, or anything that starts to collect or store what a visitor types. Signing in, payments, personal data, a database and CI workflow files: none yet.
+- **A change is sensitive when it touches** where the buttons send people and their messages (the booking link and email address in `components/layout/` and `components/sections/`), a script, service or package from outside (`package.json`, `package-lock.json`), `next.config.ts`, or anything that starts to collect or store what a visitor types. Signing in, payments, personal data, a database and CI workflow files: none yet.
 - **The reviewer thread runs on Sonnet 5.6 at medium, and on Opus 5.6 at high for a sensitive change.**
 - **Planted faults use** none yet: there are no tests, so a break is tried by hand on the built page (`npm run build`, then `npm run start`).
 - **A reviewer also checks these:** the repository is public, so nothing private goes into it.
