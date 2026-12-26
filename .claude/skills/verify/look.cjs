@@ -2,11 +2,18 @@
 // Usage: node .claude/skills/verify/look.cjs [address] [folder for the pictures]
 // Needs Playwright with Chromium, which cloud threads have; it is not one of this site's packages.
 const { chromium } = require('playwright')
+const fs = require('fs')
 const url = process.argv[2] || 'http://localhost:3000'
 const out = process.argv[3] || require('os').tmpdir()
 const WIDTHS = [375, 768, 1440]
 
 ;(async () => {
+  // Pictures of an earlier run may show an older, longer page.
+  fs.mkdirSync(out, { recursive: true })
+  for (const f of fs.readdirSync(out))
+    if (/^flowkart-\d+-(no-preference|reduce)-\d+\.png$/.test(f))
+      fs.unlinkSync(`${out}/${f}`)
+
   const problems = []
   const browser = await chromium.launch()
   const looks = ['no-preference', 'reduce'].flatMap((m) =>
@@ -91,9 +98,11 @@ const WIDTHS = [375, 768, 1440]
         for (const link of new Set(dead))
           problems.push(`a link that goes nowhere: ${link}`)
       }
-      // One picture for each screenful, so that no part of the page is left out.
-      for (let n = 0; n * 850 < height; n++) {
-        await page.evaluate((to) => window.scrollTo(0, to), n * 850)
+      // A picture every half screen, so that each part is once clear of the fixed
+      // menu, and "Three steps", which shows its words by scroll position, is
+      // caught with every step.
+      for (let n = 0; n * 450 < height; n++) {
+        await page.evaluate((to) => window.scrollTo(0, to), n * 450)
         await page.waitForTimeout(700)
         await page.screenshot({
           path: `${out}/flowkart-${width}-${reducedMotion}-${n + 1}.png`,
