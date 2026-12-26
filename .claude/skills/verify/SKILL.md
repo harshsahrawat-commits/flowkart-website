@@ -31,7 +31,7 @@ When the change can be seen on the page, look at the part that changed at 375 an
 
 1. Run the light check, then `npm run build`.
 2. Put back the file the build rewrites: `git checkout -- tsconfig.tsbuildinfo`.
-3. Start the built site and walk it: `node .claude/skills/verify/look.cjs http://localhost:3000 <a folder>`. It opens the page at phone, tablet and desktop widths, with and without reduced motion, scrolls to the bottom, and lists errors, text that never appears or is cut off at the side and links that lead nowhere. It saves pictures; look at them. It needs Playwright, which cloud threads have. On the Mac, walk the page in the browser instead.
+3. Start the built site and walk it: `node .claude/skills/verify/look.cjs http://localhost:3000 <a folder>`. It opens the page at phone, tablet and desktop widths, with and without reduced motion, scrolls to the bottom, and lists errors, text that never appears or is cut off at the side and links that lead nowhere. It saves a picture of every screenful, from top to bottom; look at the ones the change touches, and at all of them at 375 and 1440 before merging. It needs Playwright, which cloud threads have. On the Mac, walk the page in the browser instead.
 4. By hand, for a change to the menu, a button or a link: open the phone menu, close it with Escape, and check that every "Book a Call" button still opens the booking page.
 5. When the change adds a package, compare the "First Load JS" number the build prints with the one on `master` (162 kB on 26 December 2026). It counts JavaScript only: for an image or a font, look at the size of the file itself. The targets are in `docs/DESIGN.md`.
 6. Wait for Vercel's check on the pull request's last commit and open its preview.

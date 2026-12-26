@@ -39,7 +39,8 @@ const WIDTHS = [375, 768, 1440]
 
       // The page hides sideways scrolling, so what sticks out is cut off unseen.
       // Checks everything that holds words itself, except decoration and the
-      // terminals, which empty themselves and start again.
+      // terminals, which empty themselves and start again. The headline's letters
+      // are marked aria-hidden too, but inside a part that carries an aria-label.
       const { hidden, cut } = await page.evaluate(() => {
         const hidden = new Set()
         const cut = new Set()
@@ -50,7 +51,9 @@ const WIDTHS = [375, 768, 1440]
             .map((n) => n.textContent.trim())
             .join(' ')
             .trim()
-          if (!words || e.closest('script, style, noscript, [aria-hidden="true"], div.font-mono'))
+          if (!words || e.closest('script, style, noscript, div.font-mono'))
+            continue
+          if (e.closest('[aria-hidden="true"]') && !e.closest('[aria-label]'))
             continue
           if (!e.checkVisibility()) continue
           const name = (e.closest('h1, h2, h3, p, a, button') || e).textContent
@@ -58,9 +61,14 @@ const WIDTHS = [375, 768, 1440]
             .slice(0, 50)
           if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
             hidden.add(name)
-          const box = e.getBoundingClientRect()
-          if (box.width > 1 && (box.right > width + 1 || box.left < -1))
-            cut.add(name)
+          // Words for screen readers only sit in a box of one pixel.
+          if (e.getBoundingClientRect().width <= 1) continue
+          // The words, not the box around them: words can run out of their box.
+          const range = document.createRange()
+          range.selectNodeContents(e)
+          for (const line of range.getClientRects())
+            if (line.width > 1 && (line.right > width + 1 || line.left < -1))
+              cut.add(name)
         }
         return { hidden: [...hidden], cut: [...cut] }
       })
@@ -83,15 +91,12 @@ const WIDTHS = [375, 768, 1440]
         for (const link of new Set(dead))
           problems.push(`a link that goes nowhere: ${link}`)
       }
-      for (const [name, y] of [
-        ['top', 0],
-        ['middle', height / 2],
-        ['bottom', height],
-      ]) {
-        await page.evaluate((to) => window.scrollTo(0, to), y)
+      // One picture for each screenful, so that no part of the page is left out.
+      for (let n = 0; n * 850 < height; n++) {
+        await page.evaluate((to) => window.scrollTo(0, to), n * 850)
         await page.waitForTimeout(700)
         await page.screenshot({
-          path: `${out}/flowkart-${width}-${reducedMotion}-${name}.png`,
+          path: `${out}/flowkart-${width}-${reducedMotion}-${n + 1}.png`,
         })
       }
       await context.close()
