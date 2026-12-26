@@ -8,7 +8,7 @@
 
 ## What this project is
 
-The website of Flowkart, live at flowkart.io: one page that shows small and midsize business executives what a team of AI agents could do for them and asks them to book a call. It is a Next.js page built once and served as fixed files. It has no sign-in, form, database or server code; its buttons lead to a booking page (cal.com) and an email address. `CREATIVE-BRIEF.md` is the design it was built from, and `docs/superpowers/specs/2026-03-14-flowkart-section-redesign-design.md` the later redesign of its sections; where the two differ, the later one holds. Its words live in `lib/constants.ts` and the section components, its links in `components/`.
+The website of Flowkart, live at flowkart.io: one page that shows small and midsize business executives what a team of AI agents could do for them and asks them to book a call. It is a Next.js page built once and served as fixed files. It has no sign-in, form, database or server code; its buttons lead to a booking page (cal.com) and an email address. The page on `master` is the current design. `CREATIVE-BRIEF.md` (colours, type, motion, speed and accessibility targets) and `docs/superpowers/` are the documents it grew from; the sections have changed since they were written, so where one differs from the page, the page holds. Its words live in `lib/constants.ts` and the section components, its links in `components/`.
 
 ## Commands
 
